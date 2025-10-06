@@ -1,0 +1,32 @@
+{
+  "timestamp": "2025-10-04T17:38:56.966Z",
+  "totalUsers": 1,
+  "currentLicense": {
+    "user": "anhbaokr",
+    "email": "luannvkr@gmail.com",
+    "phone": 365798789,
+    "mid": "cffa7bd3fb1b38e4e0f2831d5339f1de8431e25b371e6d2ddd65a0fdb0fa7553",
+    "exp": 1762191531,
+    "blocked": false,
+    "token": "{\"user\":\"anhbaokr\",\"email\":\"luannvkr@gmail.com\",\"phone\":365798789,\"mid\":\"cffa7bd3fb1b38e4e0f2831d5339f1de8431e25b371e6d2ddd65a0fdb0fa7553\",\"exp\":1762191531,\"blocked\":false}",
+    "signature": "RrifpVPI7GUNzQ7XZpDCMzwK8LPUJbq7j6DnUrvZDk3StOBDApIvPcPElBJ1K5Tm+r4JR4vj0E99ahJIixPdAA=="
+  },
+  "allUsers": [
+    {
+      "user": "anhbaokr",
+      "email": "luannvkr@gmail.com",
+      "phone": 365798789,
+      "country": "VN",
+      "mid": "cffa7bd3fb1b38e4e0f2831d5339f1de8431e25b371e6d2ddd65a0fdb0fa7553",
+      "createdAt": "2025-10-04T17:37:34.917Z",
+      "exp": 1762191531,
+      "blocked": false,
+      "token": "{\"user\":\"anhbaokr\",\"email\":\"luannvkr@gmail.com\",\"phone\":365798789,\"mid\":\"cffa7bd3fb1b38e4e0f2831d5339f1de8431e25b371e6d2ddd65a0fdb0fa7553\",\"exp\":1762191531,\"blocked\":false}",
+      "signature": "RrifpVPI7GUNzQ7XZpDCMzwK8LPUJbq7j6DnUrvZDk3StOBDApIvPcPElBJ1K5Tm+r4JR4vj0E99ahJIixPdAA==",
+      "lastActive": "",
+      "ip": "",
+      "resetToken": "",
+      "tokenExpiry": ""
+    }
+  ]
+}

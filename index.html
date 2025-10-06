@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>[1stPK-MU] Tools-2025 </title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src * data: blob:; connect-src *;"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Particle effect background -->
+  <div class="particles" id="particles"></div>
+  
+  <div id="app">
+    <!-- Giới thiệu / Liên hệ / Bản quyền -->
+    <div class="site-info fade-in">
+      <div>[1stPK-MU] Tools-2025</div>
+      <div>Liên hệ: Phone: 0365-798-789 / Zalo: 0365798789</div>
+      <div>© 2025 Bản quyền thuộc về 1stPK-MU</div>
+    </div>
+	<div style="text-align:center; margin:10px; color:#4fc3f7;">
+  🔢 Lượt truy cập: <span id="counterDisplay">0</span><br/></div>
+  <div style="display:none;">
+  💻 MID: <span id="midDisplay">unknown</span><br/>
+  🌍 IP: <span id="ipDisplay">unknown</span><br/>
+  Connect: <span id="connectDisplay">0</span>
+</div>
+
+             
+
+
+            <!-- Card xác thực Key -->
+    <div class="card fade-in" id="licenseCard">
+      <div class="card-header"><h2><i class="fa-solid fa-key"></i> Nhập Key Kích Hoạt</h2></div>
+      <div class="form-group">
+        <div class="input-group">
+          <i class="fa-solid fa-fingerprint"></i>
+          <input id="machineId" readonly value="Đang lấy MID..." />
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="input-group">
+          <i class="fa-solid fa-key"></i>
+          <input id="licenseKey" type="text" placeholder="Dán key admin cấp..." />
+        </div>
+      </div>
+      <button class="btn" id="btnVerify"><i class="fa-solid fa-check"></i> Xác Thực Key</button>
+      <p id="licenseStatus" style="margin-top:10px;color:var(--accent);"></p>
+    </div>
+
+
+    <div class="card fade-in" id="loginCard" style="display:none;">
+      <div class="card-header">
+        <h2><i class="fa-solid fa-dragon"></i> Đăng Nhập MU</h2>
+      </div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <div class="input-group">
+            <i class="fa-solid fa-link"></i>
+            <input id="baseUrl" type="text" placeholder="Base URL" value="https://megastarmu.com/" required spellcheck="false" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input id="username" type="text" placeholder="Tài khoản" required autocomplete="username" />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="Mật khẩu" required autocomplete="current-password" />
+            <i class="fa-solid fa-eye" id="togglePassword" title="Hiện/ẩn mật khẩu"></i>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn" id="loginBtn">
+          <i class="fa-solid fa-helmet-battle"></i>
+          <span class="btn-text">Đăng Nhập</span>
+          <i class="fa-solid fa-spinner fa-spin" id="loginSpinner" style="display:none;"></i>
+        </button>
+      </form>
+
+      <form id="logoutForm" style="display:none; margin-top:15px;">
+        <button type="button" class="btn btn-logout" id="logoutBtn">
+          <i class="fa-solid fa-sign-out-alt"></i> Thoát
+        </button>
+      </form>
+
+      <div id="statusLabel"></div>
+    </div>
+    <div id="itemsContainer">
+      <div id="menuBar" class="topbar"></div>
+	  <h3 id="inventoryTitle">Kho Đồ Của Bạn</h3>
+      <div id="itemsList"></div>
+    </div>
+  </div>
+
+  <script src="./renderer.js"></script>
+  <script src="./license.js"></script>
+  <script>
+    // Toggle hiển thị mật khẩu + đổi icon mắt ↔ mắt gạch chéo
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", () => {
+      const isPassword = passwordInput.getAttribute("type") === "password";
+      passwordInput.setAttribute("type", isPassword ? "text" : "password");
+
+      if (isPassword) {
+        togglePassword.classList.remove("fa-eye");
+        togglePassword.classList.add("fa-eye-slash");
+      } else {
+        togglePassword.classList.remove("fa-eye-slash");
+        togglePassword.classList.add("fa-eye");
+      }
+    });
+    
+    // Tạo hiệu ứng particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Kích thước ngẫu nhiên
+        const size = Math.random() * 5 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Vị trí ngẫu nhiên
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // Thời gian animation ngẫu nhiên
+        const duration = Math.random() * 10 + 10;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Khởi tạo particles khi trang tải xong
+    window.addEventListener('load', createParticles);
+  </script>
+</body>
+</html>

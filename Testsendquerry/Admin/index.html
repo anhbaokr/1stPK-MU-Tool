@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>License Management System - Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-shield-alt"></i>
+          <span>License Admin</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#users" class="nav-item active" data-tab="users">
+          <i class="fas fa-users"></i>
+          <span>Quản lý Users</span>
+        </a>
+        <a href="#license" class="nav-item" data-tab="license">
+          <i class="fas fa-key"></i>
+          <span>Cấp License</span>
+        </a>
+        <a href="#analytics" class="nav-item" data-tab="analytics">
+          <i class="fas fa-chart-bar"></i>
+          <span>Thống kê</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <h1>Dashboard</h1>
+          <div class="breadcrumb">Quản lý License & Users</div>
+        </div>
+        <div class="header-right">
+          <div class="header-stats">
+            <div class="stat-item">
+              <span class="stat-label">Tổng Users</span>
+              <span class="stat-value" id="totalUsers">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Active</span>
+              <span class="stat-value" id="activeUsers">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Blocked</span>
+              <span class="stat-value" id="blockedUsers">0</span>
+            </div>
+          </div>
+          <button id="btnRefresh" class="btn-icon" title="Refresh">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+          <div class="last-update">
+            <span id="lastUpdate">—</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Users Tab -->
+      <section id="users" class="tab-content active">
+        <div class="section-header">
+          <h2><i class="fas fa-users"></i> Danh sách Users</h2>
+          <div class="section-actions">
+            <button id="btnExportUsers" class="btn-secondary">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table id="userTable">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Country</th>
+                <th>MID</th>
+                <th>Created</th>
+                <th>Expires</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="9" class="loading-state">⏳ Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- License Tab -->
+      <section id="license" class="tab-content">
+        <div class="section-header">
+          <h2><i class="fas fa-key"></i> Quản lý License</h2>
+        </div>
+
+        <div class="license-form">
+          <div class="form-section">
+            <h3>Chọn User</h3>
+            <div class="form-group">
+              <label for="selectUser">User:</label>
+              <select id="selectUser" class="form-select">
+                <option value="">-- Chọn user --</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="userInfo" class="user-card" style="display:none;">
+            <div class="user-card-header">
+              <h4><i class="fas fa-user"></i> Thông tin User</h4>
+              <span id="userStatusBadge" class="status-badge"></span>
+            </div>
+            <div class="user-info-grid">
+              <div class="info-item">
+                <label>MID:</label>
+                <span id="infoMid" class="info-value"></span>
+              </div>
+              <div class="info-item">
+                <label>Email:</label>
+                <span id="infoEmail" class="info-value"></span>
+              </div>
+              <div class="info-item">
+                <label>Phone:</label>
+                <span id="infoPhone" class="info-value"></span>
+              </div>
+              <div class="info-item">
+                <label>Country:</label>
+                <span id="infoCountry" class="info-value"></span>
+              </div>
+              <div class="info-item">
+                <label>Created:</label>
+                <span id="infoCreated" class="info-value"></span>
+              </div>
+              <div class="info-item">
+                <label>Expires:</label>
+                <span id="infoExp" class="info-value"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Cấu hình License</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="keyDuration">Thời hạn:</label>
+                <div class="input-group">
+                  <input id="keyDuration" type="number" value="30" min="1" class="form-input">
+                  <select id="durationUnit" class="form-select">
+                    <option value="days">Ngày</option>
+                    <option value="hours">Giờ</option>
+                    <option value="weeks">Tuần</option>
+                    <option value="months">Tháng</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input id="blockUser" type="checkbox" class="checkbox">
+                  <span class="checkmark"></span>
+                  Block user
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btnIssue" class="btn-primary">
+              <i class="fas fa-key"></i> Cấp License
+            </button>
+            <button id="btnClearForm" class="btn-outline">
+              <i class="fas fa-broom"></i> Clear
+            </button>
+          </div>
+
+          <div class="form-section">
+            <h3>Kết quả License</h3>
+            <div class="form-group">
+              <label>License Token:</label>
+              <div class="textarea-container">
+                <textarea id="licenseKeyResult" readonly rows="3" placeholder="License token sẽ hiển thị ở đây..." class="form-textarea"></textarea>
+                <button id="btnCopyKey" class="btn-copy" title="Copy">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label>Chi tiết License:</label>
+              <textarea id="licenseDetails" rows="6" readonly placeholder="Thông tin chi tiết license..." class="form-textarea code"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Tab -->
+      <section id="analytics" class="tab-content">
+        <div class="section-header">
+          <h2><i class="fas fa-chart-bar"></i> Thống kê hệ thống</h2>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card primary">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="statTotalUsers">0</span>
+              <span class="stat-label">Tổng Users</span>
+            </div>
+          </div>
+          
+          <div class="stat-card success">
+            <div class="stat-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="statActiveUsers">0</span>
+              <span class="stat-label">Active</span>
+            </div>
+          </div>
+          
+          <div class="stat-card danger">
+            <div class="stat-icon">
+              <i class="fas fa-ban"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="statBlockedUsers">0</span>
+              <span class="stat-label">Blocked</span>
+            </div>
+          </div>
+          
+          <div class="stat-card warning">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" id="statExpiredUsers">0</span>
+              <span class="stat-label">Expired</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Notification Container -->
+  <div id="notificationContainer" class="notification-container"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

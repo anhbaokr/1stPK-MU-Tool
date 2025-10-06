@@ -1,0 +1,12 @@
+npm run release:patch
+
+npm run release:minor
+
+npm run release:major
+
+
+https://docs.google.com/spreadsheets/d/e/2PACX-1vQH_eS6G8a9WyIKOOHr7e-s2ZopIYaks_GkJKKLtHTmnMbeWmQNCcfEsGGLtvsbjpRkX96p2HPJNUD7/pub?gid=0&single=true&output=csv
+
+https://script.google.com/macros/s/AKfycbzQl9G5Xtv-ieXyVZWvUatC8-rv0nZfAjVh9JWu41q3lWscpkQ-YQbvyAbeeoxHId7J9g/exec
+
+https://megastarmu.com/

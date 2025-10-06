@@ -1,0 +1,68 @@
+{
+  "name": "MuOnline-tool-2025",
+  "productName": "1stPK-MU Tool-2025",
+  "version": "2.1.14",
+  "description": "1stPK-MU Buy Shop Item",
+  "author": "1stPK-MU",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:packager": "npx electron-packager . myapp --platform=win32 --arch=x64 --overwrite",
+    "build:builder": "npx electron-builder --win",
+    "secure-build": "node build.js",
+    "release:patch": "node release.js patch",
+    "release:minor": "node release.js minor",
+    "release:major": "node release.js major"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "axios-cookiejar-support": "^4.0.7",
+    "cheerio": "^1.1.2",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.6.2",
+    "form-data": "^4.0.4",
+    "jsonwebtoken": "^9.0.2",
+    "node-machine-id": "^1.1.12",
+    "tough-cookie": "^5.1.2"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^26.0.12",
+    "electron-packager": "^17.1.2",
+    "fs-extra": "^11.3.1",
+    "javascript-obfuscator": "^4.1.1"
+  },
+  "build": {
+    "appId": "com.mu.tool2025",
+    "productName": "1stPK-MU Tool-2025",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "1stPK-MU Tool-2025",
+      "createDesktopShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "anhbaokr",
+        "repo": "1stPK-MU-Tool",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
